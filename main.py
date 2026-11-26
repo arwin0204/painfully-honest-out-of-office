@@ -19,14 +19,18 @@ ENTRY = (
 )
 
 
+DEFAULT_OUTPUT_DIR = "/output"
+ENTRY_FILENAME = "entry.txt"
+
+
 def resolve_output_path():
     """Return the entry.txt path: $MAKEFUN_OUTPUT_DIR, else /output, else ./."""
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if output_dir:
-        return os.path.join(output_dir, "entry.txt")
-    if os.path.isdir("/output"):
-        return "/output/entry.txt"
-    return os.path.join(".", "entry.txt")
+        return os.path.join(output_dir, ENTRY_FILENAME)
+    if os.path.isdir(DEFAULT_OUTPUT_DIR):
+        return os.path.join(DEFAULT_OUTPUT_DIR, ENTRY_FILENAME)
+    return os.path.join(".", ENTRY_FILENAME)
 
 
 def main():
